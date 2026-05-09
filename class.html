@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NextGen Smart School</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',sans-serif;color:#333;overflow-x:hidden}
+:root{
+  --blue:#1a73e8;--indigo:#3f51b5;--purple:#7c3aed;--pink:#ec4899;
+  --orange:#f97316;--teal:#0d9488;--yellow:#f59e0b;--light:#f0f4ff;
+  --dark:#1e293b;
+}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:linear-gradient(135deg,var(--indigo),var(--blue));
+  padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:65px;
+  box-shadow:0 3px 20px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:40px;height:40px;background:var(--yellow);border-radius:50%;display:grid;place-items:center;
+  font-size:20px;font-weight:900;color:var(--indigo)}
+.logo-text{font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:1px}
+.logo-text span{color:var(--yellow)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.hamburger span{width:26px;height:3px;background:#fff;border-radius:3px;transition:.3s}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-links a{text-decoration:none;color:#cce;font-weight:500;padding:8px 16px;border-radius:25px;transition:.3s;font-size:.95rem;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{background:var(--yellow);color:var(--indigo);font-weight:700}
+
+/* PAGES */
+.page{display:none;padding-top:65px;min-height:100vh;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+#home{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);display:flex;
+  align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+#home::before,#home::after{content:'';position:absolute;border-radius:50%;opacity:.15;animation:float 8s ease-in-out infinite}
+#home::before{width:500px;height:500px;background:var(--purple);top:-100px;left:-100px}
+#home::after{width:400px;height:400px;background:var(--pink);bottom:-80px;right:-80px;animation-delay:4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+.hero-content{position:relative;z-index:2;padding:40px 20px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.12);color:var(--yellow);border:1px solid var(--yellow);
+  border-radius:25px;padding:6px 18px;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-size:clamp(2rem,6vw,4rem);color:#fff;font-weight:900;line-height:1.2;margin-bottom:15px}
+.hero-title .highlight{background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.1rem;color:#aab;max-width:540px;margin:0 auto 35px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 30px;border-radius:30px;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:.3s;text-decoration:none;display:inline-block}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;box-shadow:0 5px 20px rgba(124,58,237,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(124,58,237,.6)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-outline:hover{background:rgba(255,255,255,.15);transform:translateY(-3px)}
+.stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:50px auto 0;padding:25px 30px;
+  background:rgba(255,255,255,.07);border-radius:20px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);max-width:600px}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:900;color:var(--yellow)}
+.stat-label{font-size:.8rem;color:#99a;text-transform:uppercase;letter-spacing:1px}
+
+/* ABOUT */
+#about{background:var(--light);padding:80px 5%}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-visual{border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--blue),var(--purple));
+  padding:50px 30px;text-align:center;box-shadow:0 20px 60px rgba(63,81,181,.3)}
+.about-emoji{font-size:5rem;display:block;margin-bottom:15px}
+.about-visual p{color:rgba(255,255,255,.9);font-size:1.1rem;line-height:1.7}
+.section-tag{display:inline-block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;padding:5px 14px;border-radius:20px;margin-bottom:12px}
+.section-title{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;color:var(--dark);margin-bottom:12px}
+.section-sub{color:#666;max-width:550px;line-height:1.7;margin-bottom:30px}
+.value-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.value-card{background:#fff;border-radius:14px;padding:18px 14px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.07);transition:.3s}
+.value-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.value-card .icon{font-size:1.8rem;margin-bottom:8px}
+.value-card h4{font-size:.9rem;font-weight:700;color:var(--dark)}
+.value-card p{font-size:.8rem;color:#888;margin-top:4px}
+/* Staff cards */
+.staff-section{margin-top:60px}
+.staff-section h3{font-size:1.5rem;font-weight:800;color:var(--dark);margin-bottom:25px;text-align:center}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.staff-card{background:#fff;border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.08);transition:.3s}
+.staff-card:hover{transform:translateY(-6px);box-shadow:0 15px 40px rgba(0,0,0,.13)}
+.staff-avatar{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 14px}
+.staff-card h4{font-weight:800;color:var(--dark);margin-bottom:4px}
+.staff-card .role{font-size:.82rem;color:#888;margin-bottom:8px}
+.staff-card .dept{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:10px}
+
+/* COURSES */
+#courses{background:#fff;padding:80px 5%}
+.center{text-align:center}
+.center .section-sub{margin:0 auto 40px}
+.filter-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:35px}
+.filter-btn{padding:8px 20px;border-radius:25px;border:2px solid #e0e0e0;background:#fff;cursor:pointer;font-weight:600;font-size:.85rem;transition:.3s;color:#666}
+.filter-btn:hover,.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:25px}
+.course-card{border-radius:20px;overflow:hidden;box-shadow:0 5px 25px rgba(0,0,0,.08);transition:.3s;background:#fff}
+.course-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.course-card.hidden{display:none}
+.course-banner{height:140px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.course-body{padding:22px}
+.course-tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 10px;border-radius:10px;margin-bottom:10px}
+.course-title{font-size:1.1rem;font-weight:800;color:var(--dark);margin-bottom:8px}
+.course-desc{font-size:.87rem;color:#777;line-height:1.6;margin-bottom:16px}
+.course-meta{display:flex;gap:14px;font-size:.8rem;color:#999;margin-bottom:16px;flex-wrap:wrap}
+.btn-sm{padding:8px 20px;font-size:.85rem;border-radius:20px;font-weight:700;border:none;cursor:pointer;transition:.3s}
+.btn-sm:hover{transform:translateY(-2px);opacity:.9}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:9000;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:grid}
+.modal-box{background:#fff;border-radius:24px;padding:40px;max-width:500px;width:92%;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow-y:auto}
+@keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:20px}
+.modal-header h2{font-size:1.3rem;font-weight:800;color:var(--dark)}
+.modal-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#999;line-height:1}
+.modal-banner{height:120px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:20px}
+.modal-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.modal-info-item{background:#f8f9ff;border-radius:12px;padding:12px;text-align:center}
+.modal-info-item .mi-label{font-size:.75rem;color:#888;text-transform:uppercase;letter-spacing:1px}
+.modal-info-item .mi-val{font-size:1rem;font-weight:800;color:var(--dark);margin-top:3px}
+.modal-desc{font-size:.9rem;color:#555;line-height:1.7;margin-bottom:20px}
+.enrol-form input,.enrol-form select{width:100%;padding:11px 14px;border:2px solid #e8eaf6;border-radius:10px;
+  font-size:.9rem;font-family:inherit;margin-bottom:12px;outline:none;transition:.3s}
+.enrol-form input:focus,.enrol-form select:focus{border-color:var(--blue)}
+.btn-enrol{width:100%;padding:13px;border:none;border-radius:12px;font-size:1rem;font-weight:700;
+  cursor:pointer;color:#fff;transition:.3s}
+.btn-enrol:hover{transform:translateY(-2px);opacity:.9}
+
+/* GALLERY */
+#gallery{background:var(--light);padding:80px 5%}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:10px}
+.gallery-item{border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:3.5rem;transition:.3s;position:relative}
+.gallery-item:hover{transform:scale(1.04);box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.gallery-item span.label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);
+  color:#fff;font-size:.78rem;font-weight:600;text-align:center;padding:6px;backdrop-filter:blur(4px)}
+
+/* EVENTS */
+#events{background:#fff;padding:80px 5%}
+.events-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+.events-list{display:flex;flex-direction:column;gap:16px}
+.event-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.08);
+  display:flex;gap:16px;align-items:start;transition:.3s;cursor:pointer;border-left:4px solid transparent}
+.event-card:hover{transform:translateX(5px);box-shadow:0 8px 30px rgba(0,0,0,.13)}
+.event-date{min-width:54px;text-align:center;border-radius:12px;padding:8px 6px;flex-shrink:0}
+.event-date .day{font-size:1.5rem;font-weight:900;line-height:1}
+.event-date .month{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.event-info h4{font-weight:800;color:var(--dark);margin-bottom:5px;font-size:.95rem}
+.event-info p{font-size:.82rem;color:#777;line-height:1.5}
+.event-badge{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:8px;margin-top:6px}
+/* Mini calendar */
+.mini-cal{background:#fff;border-radius:20px;padding:24px;box-shadow:0 5px 25px rgba(0,0,0,.09);position:sticky;top:80px}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cal-header h3{font-weight:800;color:var(--dark)}
+.cal-nav{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--blue);font-weight:700;padding:4px 8px}
+.cal-days-row{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:8px}
+.cal-days-row span{font-size:.72rem;font-weight:700;color:#aaa;text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.82rem;
+  border-radius:50%;cursor:pointer;transition:.2s;font-weight:500;color:#555}
+.cal-cell:hover{background:var(--light);color:var(--blue)}
+.cal-cell.today{background:var(--blue);color:#fff;font-weight:800}
+.cal-cell.has-event{position:relative}
+.cal-cell.has-event::after{content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--orange)}
+.cal-cell.other-month{color:#ddd}
+
+/* CONTACT */
+#contact{background:linear-gradient(135deg,#f0f4ff,#fdf2ff);padding:80px 5%}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:start}
+.contact-info h3{font-size:1.3rem;font-weight:800;color:var(--dark);margin-bottom:10px}
+.contact-info p{color:#666;line-height:1.7;margin-bottom:28px}
+.contact-items{display:flex;flex-direction:column;gap:16px}
+.contact-item{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 3px 15px rgba(0,0,0,.06)}
+.ci-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.contact-item h4{font-size:.85rem;font-weight:700;color:var(--dark)}
+.contact-item p{font-size:.82rem;color:#888}
+.contact-form{background:#fff;border-radius:24px;padding:40px;box-shadow:0 10px 40px rgba(0,0,0,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.85rem;font-weight:700;color:var(--dark);margin-bottom:7px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 16px;border:2px solid #e8eaf6;
+  border-radius:12px;font-size:.92rem;font-family:inherit;transition:.3s;background:#fafbff;color:var(--dark);outline:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(26,115,232,.08)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-group .err{color:#e53e3e;font-size:.78rem;margin-top:4px;display:none}
+.btn-full{width:100%;padding:14px;font-size:1rem;font-weight:700;border:none;border-radius:14px;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;transition:.3s;box-shadow:0 5px 20px rgba(63,81,181,.3)}
+.btn-full:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(63,81,181,.5)}
+/* FAQ */
+.faq-section{margin-top:50px}
+.faq-section h3{font-size:1.3rem;font-weight:800;color:var(--dark);margin-bottom:18px}
+.faq-item{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;cursor:pointer;font-weight:700;color:var(--dark);font-size:.92rem;user-select:none}
+.faq-q .faq-icon{font-size:1.1rem;transition:.3s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:.35s ease;font-size:.88rem;color:#666;line-height:1.7;padding:0 20px}
+.faq-item.open .faq-a{max-height:200px;padding:0 20px 16px}
+
+/* NOTICES */
+#notices{background:var(--light);padding:80px 5%}
+.notice-tabs{display:flex;gap:8px;margin-bottom:25px;flex-wrap:wrap}
+.ntab{padding:9px 22px;border-radius:25px;border:2px solid #ddd;background:#fff;cursor:pointer;font-weight:600;font-size:.87rem;transition:.3s;color:#666}
+.ntab:hover,.ntab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.notice-list{display:flex;flex-direction:column;gap:14px}
+.notice-item{background:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 3px 15px rgba(0,0,0,.07);
+  display:flex;align-items:start;gap:16px;transition:.3s}
+.notice-item:hover{transform:translateX(4px);box-shadow:0 6px 25px rgba(0,0,0,.1)}
+.notice-icon{font-size:1.8rem;flex-shrink:0}
+.notice-item h4{font-weight:800;color:var(--dark);margin-bottom:5px;font-size:.95rem}
+.notice-item p{font-size:.83rem;color:#666;line-height:1.5}
+.notice-date{font-size:.75rem;color:#aaa;margin-top:5px}
+.notice-badge{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:8px;margin-left:8px;vertical-align:middle}
+.notice-item.hidden{display:none}
+
+/* TOAST */
+#toast{position:fixed;bottom:30px;right:30px;z-index:9999;background:linear-gradient(135deg,var(--teal),#059669);
+  color:#fff;padding:16px 24px;border-radius:16px;font-weight:600;font-size:.95rem;
+  box-shadow:0 10px 40px rgba(0,0,0,.2);display:flex;align-items:center;gap:10px;
+  transform:translateY(100px);opacity:0;transition:.4s cubic-bezier(.34,1.56,.64,1);max-width:320px}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* FOOTER */
+footer{background:var(--dark);color:#aab;padding:50px 5% 30px;text-align:center;font-size:.9rem}
+.footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;margin-bottom:35px;text-align:left}
+.footer-col h4{color:#fff;font-weight:800;margin-bottom:14px;font-size:1rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{color:#99a;text-decoration:none;font-size:.87rem;transition:.2s;cursor:pointer}
+.footer-col ul li a:hover{color:var(--yellow)}
+.footer-logo{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:8px}
+.footer-logo span{color:var(--yellow)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:10px;font-size:.83rem}
+
+/* SCROLL TOP */
+#scrollTop{position:fixed;bottom:30px;left:30px;z-index:999;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:1.2rem;
+  display:none;place-items:center;box-shadow:0 5px 20px rgba(63,81,181,.4);transition:.3s}
+#scrollTop.show{display:grid}
+#scrollTop:hover{transform:translateY(-3px)}
+
+/* POPUP */
+#popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:9998;backdrop-filter:blur(4px)}
+#popup-overlay.show{display:grid}
+.popup-box{background:#fff;border-radius:28px;padding:45px 40px;text-align:center;max-width:420px;width:90%;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.popup-box .pop-emoji{font-size:4rem;margin-bottom:14px}
+.popup-box h2{font-size:1.6rem;font-weight:800;color:var(--dark);margin-bottom:10px}
+.popup-box p{color:#666;line-height:1.6;margin-bottom:24px}
+.popup-close{padding:12px 36px;border:none;border-radius:25px;font-size:1rem;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;cursor:pointer;transition:.3s}
+.popup-close:hover{transform:scale(1.05)}
+
+@media(max-width:900px){
+  .about-grid,.contact-grid,.events-layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  nav{padding:0 4%}
+  .hamburger{display:flex}
+  .nav-links{position:fixed;top:65px;left:0;right:0;background:linear-gradient(135deg,var(--indigo),var(--blue));
+    flex-direction:column;padding:20px;gap:6px;transform:translateY(-120%);transition:.4s;pointer-events:none}
+  .nav-links.open{transform:translateY(0);pointer-events:all}
+  .nav-links a{padding:12px 20px;border-radius:12px;font-size:1rem}
+  .form-row{grid-template-columns:1fr}
+  .contact-form{padding:25px}
+  .stats{gap:20px}
+  .value-cards{grid-template-columns:1fr 1fr}
+  .modal-info{grid-template-columns:1fr 1fr}
+  .footer-top{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">S</div>
+    <span class="logo-text">NextGen <span>Smart School</span></span>
+  </a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home');closeMenu()" class="active" data-page="home">🏠 Home</a></li>
+    <li><a onclick="showPage('about');closeMenu()" data-page="about">🏫 About</a></li>
+    <li><a onclick="showPage('courses');closeMenu()" data-page="courses">📚 Courses</a></li>
+    <li><a onclick="showPage('gallery');closeMenu()" data-page="gallery">🖼️ Gallery</a></li>
+    <li><a onclick="showPage('events');closeMenu()" data-page="events">📅 Events</a></li>
+    <li><a onclick="showPage('notices');closeMenu()" data-page="notices">📢 Notices</a></li>
+    <li><a onclick="showPage('contact');closeMenu()" data-page="contact">✉️ Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="page-home" class="page active" style="padding-top:0">
+  <section id="home" style="min-height:100vh;padding-top:65px">
+    <div class="hero-content">
+      <div class="hero-badge">🌟 Empowering Minds Since 1995</div>
+      <h1 class="hero-title">Welcome to<br/><span class="highlight">NextGen Smart School</span></h1>
+      <p class="hero-sub">Where curiosity meets excellence. We nurture every student's potential with world-class education, inspiring teachers, and a vibrant community.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showWelcome()">🎉 Welcome Message</button>
+        <button class="btn btn-outline" onclick="showPage('courses')">📖 Explore Courses</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Students</div></div>
+        <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Teachers</div></div>
+        <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Courses</div></div>
+        <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Pass Rate</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<div id="page-about" class="page">
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <span class="about-emoji">🎓</span>
+        <p>Dedicated to shaping the leaders of tomorrow through a perfect blend of academics, arts, and activities.</p>
+      </div>
+      <div>
+        <div class="section-tag" style="background:#e8f0fe;color:var(--blue)">🏫 Who We Are</div>
+        <h2 class="section-title">A School Built on <span style="color:var(--purple)">Values & Vision</span></h2>
+        <p class="section-sub">Founded in 1995, Sunrise Academy has been a pillar of quality education. Our campus spans 10 acres with modern classrooms, science labs, a library, sports complex, and a vibrant arts centre. We believe every child is unique and deserves personalised attention.</p>
+        <div class="value-cards">
+          <div class="value-card"><div class="icon">🌱</div><h4>Holistic Growth</h4><p>Mind, body & spirit</p></div>
+          <div class="value-card"><div class="icon">🔬</div><h4>STEM Focus</h4><p>Cutting-edge labs</p></div>
+          <div class="value-card"><div class="icon">🎨</div><h4>Creative Arts</h4><p>Music, drama & arts</p></div>
+          <div class="value-card"><div class="icon">🏆</div><h4>Excellence</h4><p>Award-winning programs</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- Staff -->
+    <div class="staff-section">
+      <h3>👨‍🏫 Meet Our Faculty</h3>
+      <div class="staff-grid">
+        <div class="staff-card">
+          <div class="staff-avatar" style="background:#e8f0fe">👩‍💼</div>
+          <h4>Dr. Priya Sharma</h4>
+          <div class="role">Principal</div>
+          <span class="dept" style="background:#e8f0fe;color:var(--blue)">Administration</span>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar" style="background:#fdf2ff">👨‍🔬</div>
+          <h4>Mr. Arjun Mehta</h4>
+          <div class="role">Sr. Science Teacher</div>
+          <span class="dept" style="background:#fdf2ff;color:var(--purple)">Science & Tech</span>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar" style="background:#fff0f5">👩‍🎨</div>
+          <h4>Ms. Kavya Nair</h4>
+          <div class="role">Arts Head</div>
+          <span class="dept" style="background:#fff0f5;color:var(--pink)">Creative Arts</span>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar" style="background:#e8f5e9">👨‍💻</div>
+          <h4>Mr. Rohit Joshi</h4>
+          <div class="role">Computer Science</div>
+          <span class="dept" style="background:#e8f5e9;color:var(--teal)">Technology</span>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar" style="background:#fff8e1">👩‍🏫</div>
+          <h4>Mrs. Anita Verma</h4>
+          <div class="role">Mathematics</div>
+          <span class="dept" style="background:#fff8e1;color:var(--orange)">Mathematics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ COURSES ══════════════ -->
+<div id="page-courses" class="page">
+  <section id="courses">
+    <div class="center">
+      <div class="section-tag" style="background:#fdf2ff;color:var(--purple)">📚 What We Offer</div>
+      <h2 class="section-title">Our <span style="color:var(--blue)">Featured Courses</span></h2>
+      <p class="section-sub">Explore our diverse curriculum designed to challenge, inspire and prepare students for the future.</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCourses('all',this)">All Courses</button>
+      <button class="filter-btn" onclick="filterCourses('science',this)">🔬 Science</button>
+      <button class="filter-btn" onclick="filterCourses('arts',this)">🎨 Arts</button>
+      <button class="filter-btn" onclick="filterCourses('tech',this)">💻 Technology</button>
+      <button class="filter-btn" onclick="filterCourses('maths',this)">📐 Maths</button>
+      <button class="filter-btn" onclick="filterCourses('languages',this)">🌍 Languages</button>
+      <button class="filter-btn" onclick="filterCourses('sports',this)">⚽ Sports</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ GALLERY ══════════════ -->
+<div id="page-gallery" class="page">
+  <section id="gallery">
+    <div class="center">
+      <div class="section-tag" style="background:#e8f0fe;color:var(--blue)">🖼️ Campus Life</div>
+      <h2 class="section-title">Our <span style="color:var(--purple)">Photo Gallery</span></h2>
+      <p class="section-sub" style="margin:0 auto 40px">Glimpses of learning, laughter, and life at Sunrise Academy.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+</div>
+
+<!-- ══════════════ EVENTS ══════════════ -->
+<div id="page-events" class="page">
+  <section id="events">
+    <div class="center" style="margin-bottom:40px">
+      <div class="section-tag" style="background:#fff8e1;color:var(--orange)">📅 What's On</div>
+      <h2 class="section-title">Upcoming <span style="color:var(--blue)">Events</span></h2>
+      <p class="section-sub" style="margin:0 auto">Stay updated with school events, competitions, and celebrations.</p>
+    </div>
+    <div class="events-layout">
+      <div class="events-list" id="eventsList"></div>
+      <div>
+        <div class="mini-cal">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="changeMonth(-1)">◀</button>
+            <h3 id="calTitle"></h3>
+            <button class="cal-nav" onclick="changeMonth(1)">▶</button>
+          </div>
+          <div class="cal-days-row">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ NOTICES ══════════════ -->
+<div id="page-notices" class="page">
+  <section id="notices">
+    <div class="center" style="margin-bottom:30px">
+      <div class="section-tag" style="background:#fdf2ff;color:var(--purple)">📢 Stay Informed</div>
+      <h2 class="section-title">Notice <span style="color:var(--blue)">Board</span></h2>
+      <p class="section-sub" style="margin:0 auto">Important announcements, circulars and updates from the school office.</p>
+    </div>
+    <div class="notice-tabs">
+      <button class="ntab active" onclick="filterNotices('all',this)">All</button>
+      <button class="ntab" onclick="filterNotices('exam',this)">📝 Exams</button>
+      <button class="ntab" onclick="filterNotices('holiday',this)">🏖️ Holidays</button>
+      <button class="ntab" onclick="filterNotices('event',this)">🎉 Events</button>
+      <button class="ntab" onclick="filterNotices('fee',this)">💰 Fees</button>
+      <button class="ntab" onclick="filterNotices('general',this)">📋 General</button>
+    </div>
+    <div class="notice-list" id="noticeList"></div>
+  </section>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div id="page-contact" class="page">
+  <section id="contact">
+    <div class="center">
+      <div class="section-tag" style="background:#fdf2ff;color:var(--purple)">✉️ Get in Touch</div>
+      <h2 class="section-title">We'd Love to <span style="color:var(--blue)">Hear From You</span></h2>
+      <p class="section-sub" style="margin:0 auto 40px">Our team is ready to help. Fill in the form and we'll get back within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p>Reach us through any of these channels. We're always happy to help!</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="ci-icon" style="background:#e8f0fe">📍</div><div><h4>Address</h4><p>12 Sunrise Lane, Knowledge Park, Delhi – 110001</p></div></div>
+          <div class="contact-item"><div class="ci-icon" style="background:#fdf2ff">📞</div><div><h4>Phone</h4><p>+91 98765 43210</p></div></div>
+          <div class="contact-item"><div class="ci-icon" style="background:#e8f5e9">📧</div><div><h4>Email</h4><p>hello@sunriseacademy.edu.in</p></div></div>
+          <div class="contact-item"><div class="ci-icon" style="background:#fff8e1">🕒</div><div><h4>School Hours</h4><p>Mon–Sat: 8:00 AM – 3:30 PM</p></div></div>
+        </div>
+        <!-- FAQ -->
+        <div class="faq-section">
+          <h3>❓ Frequently Asked Questions</h3>
+          <div id="faqList"></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-size:1.2rem;font-weight:800;color:var(--dark);margin-bottom:22px">Send us a Message 💌</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" id="fname" placeholder="Riya"/><div class="err" id="fname-err">Enter your first name.</div></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" id="lname" placeholder="Sharma"/><div class="err" id="lname-err">Enter your last name.</div></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" id="cemail" placeholder="riya@example.com"/><div class="err" id="email-err">Enter a valid email.</div></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="cphone" placeholder="+91 98765 43210"/></div>
+        <div class="form-group">
+          <label>Subject *</label>
+          <select id="subject"><option value="">— Select a topic —</option><option>Admission Enquiry</option><option>Course Information</option><option>Fee Structure</option><option>Other</option></select>
+          <div class="err" id="sub-err">Please select a subject.</div>
+        </div>
+        <div class="form-group"><label>Message *</label><textarea id="cmessage" placeholder="Write your message here…"></textarea><div class="err" id="msg-err">Please enter a message.</div></div>
+        <button class="btn-full" onclick="submitForm()">🚀 Send Message</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-logo">🚀 NextGen <span>Smart School</span></div>
+      <p style="font-size:.85rem;line-height:1.7;margin-top:8px">Empowering minds & shaping futures since 1995. A place where every child shines.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="showPage('home')">🏠 Home</a></li>
+        <li><a onclick="showPage('about')">🏫 About Us</a></li>
+        <li><a onclick="showPage('courses')">📚 Courses</a></li>
+        <li><a onclick="showPage('gallery')">🖼️ Gallery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a onclick="showPage('events')">📅 Events</a></li>
+        <li><a onclick="showPage('notices')">📢 Notices</a></li>
+        <li><a onclick="showPage('contact')">✉️ Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li><a>📍 Delhi – 110001</a></li>
+        <li><a>📞 +91 98765 43210</a></li>
+        <li><a>📧 hello@sunriseacademy.edu.in</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Sunrise Academy. Made with ❤️ for learners everywhere.</div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✅ Message sent! We'll reply within 24 hours.</div>
+
+<!-- WELCOME POPUP -->
+<div id="popup-overlay">
+  <div class="popup-box">
+    <div class="pop-emoji">🎉</div>
+    <h2>Welcome to Sunrise Academy!</h2>
+    <p>We are delighted to have you here. Explore our courses, meet our amazing teachers, and start your journey towards excellence today!</p>
+    <button class="popup-close" onclick="closePopup()">Let's Get Started →</button>
+  </div>
+</div>
+
+<!-- COURSE ENROL MODAL -->
+<div class="modal-overlay" id="courseModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modalTitle">Course Details</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-banner" id="modalBanner"></div>
+    <div class="modal-info" id="modalInfo"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="enrol-form">
+      <input type="text" id="enrolName" placeholder="Your Full Name *"/>
+      <input type="email" id="enrolEmail" placeholder="Email Address *"/>
+      <input type="tel" id="enrolPhone" placeholder="Phone Number *"/>
+      <select id="enrolGrade">
+        <option value="">Select Grade *</option>
+        <option>Grade 1–3</option><option>Grade 4–5</option>
+        <option>Grade 6–8</option><option>Grade 9–10</option><option>Grade 11–12</option>
+      </select>
+      <button class="btn-enrol" id="enrolBtn" onclick="submitEnrolment()">✅ Confirm Enrolment</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">▲</button>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const courses = [
+  {id:1,cat:'science',emoji:'🔬',bg:'linear-gradient(135deg,#667eea,#764ba2)',tagBg:'#e8f0fe',tagColor:'#3f51b5',tag:'Science',
+   title:'Advanced Science & Technology',desc:'Hands-on experiments in physics, chemistry and biology with state-of-the-art lab equipment.',
+   days:'5 days/week',grades:'Grades 6–12',duration:'1 Year',fee:'₹12,000/yr',
+   full:'This comprehensive course covers Physics, Chemistry and Biology with dedicated lab sessions. Students participate in inter-school science fairs and olympiads. Includes field trips to research centres.'},
+  {id:2,cat:'arts',emoji:'🎨',bg:'linear-gradient(135deg,#f093fb,#f5576c)',tagBg:'#fff0f5',tagColor:'#e91e8c',tag:'Arts',
+   title:'Creative Arts & Design',desc:'Unleash creativity through painting, sculpture, digital art, and graphic design workshops.',
+   days:'3 days/week',grades:'Grades 3–12',duration:'1 Year',fee:'₹8,000/yr',
+   full:'Students explore traditional and digital mediums including watercolour, charcoal, clay sculpture, and Adobe tools. Annual art exhibition showcases student work to the community.'},
+  {id:3,cat:'tech',emoji:'💻',bg:'linear-gradient(135deg,#4facfe,#00f2fe)',tagBg:'#e0f7fa',tagColor:'#0097a7',tag:'Technology',
+   title:'Computer Science & Coding',desc:'Learn programming, web development, robotics and AI fundamentals from expert instructors.',
+   days:'4 days/week',grades:'Grades 5–12',duration:'1 Year',fee:'₹15,000/yr',
+   full:'Covers Python, JavaScript, HTML/CSS, robotics with Arduino, and introductory AI/ML concepts. Students build real projects and can participate in national-level hackathons.'},
+  {id:4,cat:'maths',emoji:'📐',bg:'linear-gradient(135deg,#43e97b,#38f9d7)',tagBg:'#e8f5e9',tagColor:'#2e7d32',tag:'Mathematics',
+   title:'Mathematics & Logic',desc:'From algebra to calculus — build strong analytical and problem-solving skills for life.',
+   days:'5 days/week',grades:'Grades 1–12',duration:'1 Year',fee:'₹10,000/yr',
+   full:'Structured to match CBSE & ICSE syllabi with extra focus on Olympiad preparation. Topics span arithmetic, algebra, geometry, trigonometry, statistics and calculus for senior grades.'},
+  {id:5,cat:'languages',emoji:'🌍',bg:'linear-gradient(135deg,#fa709a,#fee140)',tagBg:'#fff8e1',tagColor:'#f57c00',tag:'Languages',
+   title:'Languages & Literature',desc:'Develop fluency in English, Hindi, French or Spanish with immersive teaching techniques.',
+   days:'4 days/week',grades:'Grades 1–12',duration:'1 Year',fee:'₹9,000/yr',
+   full:'Interactive lessons using storytelling, drama, and conversation practice. Students appear for Cambridge and DELF certification exams. Library access included.'},
+  {id:6,cat:'sports',emoji:'⚽',bg:'linear-gradient(135deg,#a18cd1,#fbc2eb)',tagBg:'#f3e5f5',tagColor:'#7b1fa2',tag:'Sports',
+   title:'Physical Education & Sports',desc:'Cricket, football, athletics, yoga & swimming — staying fit and disciplined for life.',
+   days:'2 days/week',grades:'Grades 1–12',duration:'1 Year',fee:'₹6,000/yr',
+   full:'Qualified PE coaches lead sessions in cricket, football, badminton, athletics, yoga and swimming (seasonal). School teams compete in district and state-level tournaments.'},
+  {id:7,cat:'science',emoji:'🧬',bg:'linear-gradient(135deg,#11998e,#38ef7d)',tagBg:'#e8f5e9',tagColor:'#2e7d32',tag:'Science',
+   title:'Biology & Life Sciences',desc:'Explore the living world — from cells to ecosystems — through experiments and field studies.',
+   days:'3 days/week',grades:'Grades 8–12',duration:'1 Year',fee:'₹11,000/yr',
+   full:'Covers cell biology, genetics, ecology, human physiology and evolution. Lab sessions include microscopy, dissection models and environmental studies.'},
+  {id:8,cat:'arts',emoji:'🎵',bg:'linear-gradient(135deg,#f7971e,#ffd200)',tagBg:'#fff8e1',tagColor:'#f57c00',tag:'Arts',
+   title:'Music & Performing Arts',desc:'Vocal training, classical instruments, drama and dance under professional guidance.',
+   days:'2 days/week',grades:'Grades 1–12',duration:'1 Year',fee:'₹7,500/yr',
+   full:'Students learn Hindustani/Carnatic classical music, Western instruments (guitar, keyboard), Bharatanatyam, and theatre. Annual cultural fest showcases talents.'},
+];
+
+const galleryItems = [
+  {emoji:'🔬',label:'Science Lab',bg:'linear-gradient(135deg,#667eea,#764ba2)'},
+  {emoji:'📚',label:'School Library',bg:'linear-gradient(135deg,#f093fb,#f5576c)'},
+  {emoji:'⚽',label:'Sports Ground',bg:'linear-gradient(135deg,#4facfe,#00f2fe)'},
+  {emoji:'🎨',label:'Art Studio',bg:'linear-gradient(135deg,#43e97b,#38f9d7)'},
+  {emoji:'💻',label:'Computer Lab',bg:'linear-gradient(135deg,#fa709a,#fee140)'},
+  {emoji:'🎵',label:'Music Room',bg:'linear-gradient(135deg,#a18cd1,#fbc2eb)'},
+  {emoji:'🌳',label:'School Garden',bg:'linear-gradient(135deg,#11998e,#38ef7d)'},
+  {emoji:'🏊',label:'Swimming Pool',bg:'linear-gradient(135deg,#f7971e,#ffd200)'},
+  {emoji:'🎭',label:'Auditorium',bg:'linear-gradient(135deg,#ee0979,#ff6a00)'},
+  {emoji:'🏀',label:'Indoor Courts',bg:'linear-gradient(135deg,#0f2027,#203a43,#2c5364)'},
+  {emoji:'🍽️',label:'School Cafeteria',bg:'linear-gradient(135deg,#1a1a2e,#16213e)'},
+  {emoji:'🚌',label:'School Transport',bg:'linear-gradient(135deg,#232526,#414345)'},
+];
+
+const now = new Date();
+const eventsData = [
+  {day:12,month:now.getMonth(),year:now.getFullYear(),title:'Annual Science Fair',desc:'Students showcase projects. Open to parents & public.',badge:'Science',badgeBg:'#e8f0fe',badgeColor:'#3f51b5'},
+  {day:18,month:now.getMonth(),year:now.getFullYear(),title:'Parent-Teacher Meeting',desc:'Discuss academic progress for all grades.',badge:'Academic',badgeBg:'#fdf2ff',badgeColor:'#7c3aed'},
+  {day:24,month:now.getMonth(),year:now.getFullYear(),title:'Annual Sports Day',desc:'Inter-house competitions in athletics, cricket & football.',badge:'Sports',badgeBg:'#e8f5e9',badgeColor:'#2e7d32'},
+  {day:3, month:(now.getMonth()+1)%12,year:now.getFullYear(),title:'Cultural Fest 2025',desc:'Music, dance, drama & art exhibition by students.',badge:'Culture',badgeBg:'#fff8e1',badgeColor:'#f57c00'},
+  {day:10,month:(now.getMonth()+1)%12,year:now.getFullYear(),title:'Half-Yearly Exams Begin',desc:'Timetable shared on notice board.',badge:'Exam',badgeBg:'#fff0f5',badgeColor:'#e91e8c'},
+];
+
+const notices = [
+  {cat:'exam',  icon:'📝',title:'Half-Yearly Exam Schedule Released',    text:'Exams begin 10th next month. Timetable posted on the notice board.',date:'2 days ago', badge:'Exam',  bb:'#fff0f5',bc:'#e91e8c'},
+  {cat:'holiday',icon:'🏖️',title:'Summer Vacation: May 25 – June 20',   text:'School will remain closed. Online revision classes available.',    date:'4 days ago',badge:'Holiday',bb:'#e8f5e9',bc:'#2e7d32'},
+  {cat:'fee',   icon:'💰',title:'Q2 Fee Payment Reminder',               text:'Last date for fee payment without fine is 15th of this month.',    date:'5 days ago',badge:'Fee',    bb:'#fff8e1',bc:'#f57c00'},
+  {cat:'event', icon:'🎉',title:'Annual Sports Day – Registration Open', text:'Register your ward for athletics, cricket and football by Friday.', date:'1 week ago',badge:'Event',  bb:'#fdf2ff',bc:'#7c3aed'},
+  {cat:'general',icon:'📋',title:'New School Bus Route – Sector 12',    text:'A new bus route via Sector 12 starts from Monday.',                date:'1 week ago',badge:'General',bb:'#e8f0fe',bc:'#3f51b5'},
+  {cat:'exam',  icon:'📝',title:'Grade 10 Pre-Board Results Declared',  text:'Results uploaded to the student portal. Report cards next week.',  date:'2 weeks ago',badge:'Exam',  bb:'#fff0f5',bc:'#e91e8c'},
+  {cat:'general',icon:'📋',title:'Digital Library Access for Students', text:'All students can now access e-books via the school portal.',        date:'3 weeks ago',badge:'General',bb:'#e8f0fe',bc:'#3f51b5'},
+  {cat:'fee',   icon:'💰',title:'Scholarship Applications Open',        text:'Merit-based scholarships for Grade 9–12. Apply by month end.',     date:'3 weeks ago',badge:'Fee',    bb:'#fff8e1',bc:'#f57c00'},
+];
+
+const faqs = [
+  {q:'What are the admission requirements?',a:'Students need to pass an entrance test and interview. Age criteria vary by grade. Forms available at the office or download from the portal.'},
+  {q:'What board does the school follow?',a:'Sunrise Academy is affiliated with CBSE. We also offer ICSE track from Grade 6 onwards.'},
+  {q:'Is transportation available?',a:'Yes, we have 12 bus routes covering major areas of Delhi-NCR. Contact the office for routes and fees.'},
+  {q:'Are there scholarship programmes?',a:'Yes — merit and need-based scholarships are available for Grades 9–12. Applications open every March.'},
+  {q:'What extracurricular activities are offered?',a:'We offer 20+ clubs: robotics, debate, eco-club, music, dance, cricket academy, coding club, and more.'},
+];
+
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('navLinks').classList.remove('open'); }
+
+// ══════════════════════════════════════
+// RENDER COURSES
+// ══════════════════════════════════════
+function renderCourses(filter) {
+  const grid = document.getElementById('coursesGrid');
+  grid.innerHTML = courses.map(c => `
+    <div class="course-card${filter!=='all'&&c.cat!==filter?' hidden':''}" data-cat="${c.cat}">
+      <div class="course-banner" style="background:${c.bg}">${c.emoji}</div>
+      <div class="course-body">
+        <span class="course-tag" style="background:${c.tagBg};color:${c.tagColor}">${c.tag}</span>
+        <h3 class="course-title">${c.title}</h3>
+        <p class="course-desc">${c.desc}</p>
+        <div class="course-meta"><span>⏱ ${c.days}</span><span>👤 ${c.grades}</span></div>
+        <button class="btn-sm" style="background:${c.bg};color:#fff" onclick="openCourse(${c.id})">Enrol Now</button>
+      </div>
+    </div>`).join('');
+}
+function filterCourses(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.course-card').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+  });
+}
+renderCourses('all');
+
+// ══════════════════════════════════════
+// COURSE MODAL
+// ══════════════════════════════════════
+let currentCourse = null;
+function openCourse(id) {
+  currentCourse = courses.find(c => c.id === id);
+  const c = currentCourse;
+  document.getElementById('modalTitle').textContent = c.title;
+  document.getElementById('modalBanner').style.background = c.bg;
+  document.getElementById('modalBanner').textContent = c.emoji;
+  document.getElementById('modalInfo').innerHTML = `
+    <div class="modal-info-item"><div class="mi-label">Duration</div><div class="mi-val">${c.duration}</div></div>
+    <div class="modal-info-item"><div class="mi-label">Schedule</div><div class="mi-val">${c.days}</div></div>
+    <div class="modal-info-item"><div class="mi-label">Grades</div><div class="mi-val">${c.grades}</div></div>
+    <div class="modal-info-item"><div class="mi-label">Annual Fee</div><div class="mi-val">${c.fee}</div></div>`;
+  document.getElementById('modalDesc').textContent = c.full;
+  document.getElementById('enrolBtn').style.background = c.bg;
+  ['enrolName','enrolEmail','enrolPhone','enrolGrade'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('courseModal').classList.add('show');
+}
+function closeModal() { document.getElementById('courseModal').classList.remove('show'); }
+document.getElementById('courseModal').addEventListener('click', e => { if(e.target===document.getElementById('courseModal')) closeModal(); });
+
+function submitEnrolment() {
+  const n = document.getElementById('enrolName').value.trim();
+  const e = document.getElementById('enrolEmail').value.trim();
+  const p = document.getElementById('enrolPhone').value.trim();
+  const g = document.getElementById('enrolGrade').value;
+  if (!n||!e||!p||!g) { showToast('⚠️ Please fill in all enrolment fields.','#e53e3e'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { showToast('⚠️ Enter a valid email address.','#e53e3e'); return; }
+  closeModal();
+  showToast(`🎉 ${n} enrolled in "${currentCourse.title}" successfully!`,'#059669');
+}
+
+// ══════════════════════════════════════
+// GALLERY
+// ══════════════════════════════════════
+document.getElementById('galleryGrid').innerHTML = galleryItems.map(g => `
+  <div class="gallery-item" style="background:${g.bg}">
+    ${g.emoji}
+    <span class="label">${g.label}</span>
+  </div>`).join('');
+
+// ══════════════════════════════════════
+// EVENTS
+// ══════════════════════════════════════
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let calYear = now.getFullYear(), calMonth = now.getMonth();
+
+function renderEvents() {
+  document.getElementById('eventsList').innerHTML = eventsData.map(e => `
+    <div class="event-card" style="border-left-color:${e.badgeColor}">
+      <div class="event-date" style="background:${e.badgeBg};color:${e.badgeColor}">
+        <div class="day">${e.day}</div>
+        <div class="month">${months[e.month].slice(0,3)}</div>
+      </div>
+      <div class="event-info">
+        <h4>${e.title}</h4>
+        <p>${e.desc}</p>
+        <span class="event-badge" style="background:${e.badgeBg};color:${e.badgeColor}">${e.badge}</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderCalendar() {
+  document.getElementById('calTitle').textContent = months[calMonth] + ' ' + calYear;
+  const first = new Date(calYear, calMonth, 1).getDay();
+  const days  = new Date(calYear, calMonth+1, 0).getDate();
+  const eventDays = new Set(eventsData.filter(e=>e.month===calMonth&&e.year===calYear).map(e=>e.day));
+  let html = '';
+  // Prev month blanks
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+  for (let i=first-1;i>=0;i--) html += `<div class="cal-cell other-month">${prevDays-i}</div>`;
+  for (let d=1;d<=days;d++) {
+    const isToday = d===now.getDate()&&calMonth===now.getMonth()&&calYear===now.getFullYear();
+    const hasEv  = eventDays.has(d);
+    html += `<div class="cal-cell${isToday?' today':''}${hasEv?' has-event':''}">${d}</div>`;
+  }
+  // Fill remainder
+  const total = first + days; const rem = total%7===0?0:7-(total%7);
+  for (let d=1;d<=rem;d++) html += `<div class="cal-cell other-month">${d}</div>`;
+  document.getElementById('calGrid').innerHTML = html;
+}
+function changeMonth(dir) { calMonth+=dir; if(calMonth>11){calMonth=0;calYear++} if(calMonth<0){calMonth=11;calYear--} renderCalendar(); }
+renderEvents(); renderCalendar();
+
+// ══════════════════════════════════════
+// NOTICES
+// ══════════════════════════════════════
+function renderNotices(filter) {
+  document.getElementById('noticeList').innerHTML = notices.map(n => `
+    <div class="notice-item${filter!=='all'&&n.cat!==filter?' hidden':''}">
+      <div class="notice-icon">${n.icon}</div>
+      <div>
+        <h4>${n.title}<span class="notice-badge" style="background:${n.bb};color:${n.bc}">${n.badge}</span></h4>
+        <p>${n.text}</p>
+        <div class="notice-date">🕒 ${n.date}</div>
+      </div>
+    </div>`).join('');
+}
+function filterNotices(cat, btn) {
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderNotices(cat);
+}
+renderNotices('all');
+
+// ══════════════════════════════════════
+// FAQ ACCORDION
+// ══════════════════════════════════════
+document.getElementById('faqList').innerHTML = faqs.map((f,i) => `
+  <div class="faq-item" id="faq${i}">
+    <div class="faq-q" onclick="toggleFaq(${i})">${f.q}<span class="faq-icon">+</span></div>
+    <div class="faq-a">${f.a}</div>
+  </div>`).join('');
+function toggleFaq(i) { document.getElementById('faq'+i).classList.toggle('open'); }
+
+// ══════════════════════════════════════
+// CONTACT FORM
+// ══════════════════════════════════════
+function submitForm() {
+  let valid = true;
+  function check(id, errId, cond) {
+    const el = document.getElementById(errId);
+    el.style.display = cond ? 'block' : 'none';
+    document.getElementById(id).style.borderColor = cond ? '#e53e3e' : '#48bb78';
+    if (cond) valid = false;
+  }
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('cemail').value.trim();
+  const subj  = document.getElementById('subject').value;
+  const msg   = document.getElementById('cmessage').value.trim();
+  check('fname','fname-err', fname==='');
+  check('lname','lname-err', lname==='');
+  check('cemail','email-err', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+  check('subject','sub-err', subj==='');
+  check('cmessage','msg-err', msg==='');
+  if (valid) {
+    ['fname','lname','cemail','cphone','cmessage'].forEach(id=>{
+      document.getElementById(id).value='';
+      document.getElementById(id).style.borderColor='#e8eaf6';
+    });
+    document.getElementById('subject').value='';
+    showToast('✅ Message sent! We\'ll reply within 24 hours.','#059669');
+  }
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+function showToast(msg, color='#059669') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = `linear-gradient(135deg,${color},${color}cc)`;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 4000);
+}
+
+// ══════════════════════════════════════
+// WELCOME POPUP
+// ══════════════════════════════════════
+function showWelcome() { document.getElementById('popup-overlay').classList.add('show'); }
+function closePopup()  { document.getElementById('popup-overlay').classList.remove('show'); }
+document.getElementById('popup-overlay').addEventListener('click', e=>{if(e.target===document.getElementById('popup-overlay'))closePopup();});
+
+// ══════════════════════════════════════
+// SCROLL TOP
+// ══════════════════════════════════════
+window.addEventListener('scroll',()=>{ document.getElementById('scrollTop').classList.toggle('show',window.scrollY>300); });
+</script>
+</body>
+</html>
